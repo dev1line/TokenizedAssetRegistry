@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+*.exe
+*.so
+*.dll
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Blockchain specific
+fabric-network/crypto-config/
+fabric-network/channel-artifacts/
+*.tar.gz
+
+# Chaincode
+chaincode/asset/vendor/
+
+# Cosmos
+.cosmos/
+.go-cache/
+

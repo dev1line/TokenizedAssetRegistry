@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "./proto";
+
+service AssetService {
+  rpc CreateAsset(CreateAssetRequest) returns (CreateAssetResponse);
+  rpc GetAsset(GetAssetRequest) returns (Asset);
+  rpc ListAssets(ListAssetsRequest) returns (ListAssetsResponse);
+  rpc VerifyAsset(VerifyAssetRequest) returns (VerifyAssetResponse);
+}
+
+message Asset {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string owner = 4;
+  string value = 5;
+  string status = 6;
+  string hash_proof = 7;
+}
+
+message CreateAssetRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string owner = 4;
+  string value = 5;
+}
+
+message CreateAssetResponse {
+  bool success = 1;
+  string message = 2;
+  string hash_proof = 3;
+}
+
+message GetAssetRequest {
+  string id = 1;
+}
+
+message ListAssetsRequest {
+}
+
+message ListAssetsResponse {
+  repeated Asset assets = 1;
+}
+
+message VerifyAssetRequest {
+  string id = 1;
+}
+
+message VerifyAssetResponse {
+  bool valid = 1;
+  string reason = 2;
+}
+
